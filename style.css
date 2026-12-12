@@ -1,0 +1,24 @@
+    @font-face {
+    font-family: 'Jakarta';
+    src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    }
+
+    body {
+    background-color: #0a0a0a;
+    }
+
+    .loadertext {
+    font-family: 'Jakarta', sans-serif;
+    font-weight: 450;
+    font-size: 24px;
+    color: #fafafa;
+    text-align: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    }
