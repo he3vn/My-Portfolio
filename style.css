@@ -6,8 +6,11 @@
   font-display: swap;
 }
 
-body, html {
-  background-color:  #f3f2ed;
+html, body {
+  margin: 0;
+  background-color: #f3f2ed;
+  color: #141414;
+  font-family: 'Jakarta', sans-serif;
 }
 
 .loadertext1 {
@@ -25,7 +28,7 @@ body, html {
 }
 
 .loadertext2 {
-  font-family: 'Jakarta';
+  font-family: 'Jakarta', sans-serif;
   font-weight: 350;
   font-size: 24px;
   color: #fafafa;
@@ -39,46 +42,33 @@ body, html {
   animation: fadeIn 0.5s 3.5s forwards;
 }
 
-@keyframes fadeOut {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
 .nosound {
   font-family: 'Jakarta', sans-serif;
-  font-weight: 150;
+  font-weight: 300;
   font-size: 14px;
   letter-spacing: -0.02em;
-  color: #fafafa;
+  color: #585656;
   background: transparent;
   border: 0;
   padding: 0;
   cursor: pointer;
-  color: #e6e6e6;
   text-align: center;
   position: fixed;
-  bottom: 24px; 
-  color: #585656;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
   opacity: 0;
   animation: fadeInDim 0.5s 3.5s forwards;
 }
+
 .nosound:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-/* I dont need fallbacks because this code is honored btw */
+
 .withsound {
-  font-family: 'Jakarta';
+  font-family: 'Jakarta', sans-serif;
   font-weight: 500;
   font-size: 17px;
   color: #0a0a0a;
@@ -87,28 +77,27 @@ body, html {
   border-radius: 50px;
   padding: 14px 20px;
   cursor: pointer;
-
   position: fixed;
   top: calc(50% + 60px);
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
-
   opacity: 0;
   animation: fadeIn 0.5s 3.5s forwards;
 }
 
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
 
 @keyframes fadeInDim {
-    to {
-        opacity: 0.72;
-    }    
+  to { opacity: 0.72; }
 }
-@keyframes fadeIn {
-    to {
-        opacity: 1;
-    }
-}
+
 .gridbg {
   position: fixed;
   inset: 0;
@@ -119,13 +108,26 @@ body, html {
     linear-gradient(to right, rgba(20, 20, 20, 0.042) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(20, 20, 20, 0.042) 1px, transparent 1px);
 }
-.loader {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #0a0a0a;
-    transition: opacity 0.5s ease;
+
+#site {
+  position: relative;
+  z-index: 10;
 }
+
+#site section {
+  min-height: 100vh;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a0a0a;
+  transition: opacity 0.5s ease;
+}
+
 .loader.is-leaving {
   opacity: 0;
   pointer-events: none;
@@ -134,4 +136,5 @@ body, html {
 .loader.is-done {
   display: none;
 }
-
+/* IMA DISABLE THE LOADER ITS SO STUPID WHEN IM WORKING ON VSCODE */
+.loader { display: none; }
