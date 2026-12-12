@@ -7,8 +7,7 @@
 }
 
 body, html {
-  background-color: #0a0a0a;
-
+  background-color:  #f3f2ed;
 }
 
 .loadertext1 {
@@ -77,6 +76,29 @@ body, html {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
+/* I dont need fallbacks because this code is honored btw */
+.withsound {
+  font-family: 'Jakarta';
+  font-weight: 500;
+  font-size: 17px;
+  color: #0a0a0a;
+  background: #fafafa;
+  border: 0;
+  border-radius: 50px;
+  padding: 14px 20px;
+  cursor: pointer;
+
+  position: fixed;
+  top: calc(50% + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+
+  opacity: 0;
+  animation: fadeIn 0.5s 3.5s forwards;
+}
+
+
 @keyframes fadeInDim {
     to {
         opacity: 0.72;
@@ -87,3 +109,29 @@ body, html {
         opacity: 1;
     }
 }
+.gridbg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 32px 32px, 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.042) 1px, transparent 1px);
+}
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0a0a0a;
+    transition: opacity 0.5s ease;
+}
+.loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader.is-done {
+  display: none;
+}
+
