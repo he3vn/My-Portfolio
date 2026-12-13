@@ -18,26 +18,66 @@ const sections = {
   list: document.getElementById('worklist')
 };
 
-document.getElementById('about').classList.add('is-hidden');
-document.getElementById('contact').classList.add('is-hidden');
+const aboutEl = document.getElementById('about');
+const contactEl = document.getElementById('contact');
+const modsEl = document.getElementById('viewdif');
 
-function showMode(mode) {
-  localStorage.setItem('mode', mode);
-  Object.keys(sections).forEach((key) => {
-    sections[key].classList.toggle('is-hidden', key !== mode);
-  });
+let route = 'works';
+
+function render() {
+  const mode = localStorage.getItem('mode') || 'spiral';
+  const isWorks = route === 'works';
+
+  sections.spiral.classList.toggle('is-hidden', !isWorks || mode !== 'spiral');
+  sections.list.classList.toggle('is-hidden', !isWorks || mode !== 'list');
+  aboutEl.classList.toggle('is-hidden', route !== 'about');
+  contactEl.classList.toggle('is-hidden', route !== 'contact');
+
   mods.forEach((x) => x.classList.toggle('on', x.dataset.mode === mode));
-  document.body.classList.toggle('dark', mode === 'list');
+  modsEl.classList.toggle('is-faded', !isWorks);
+  document.body.classList.toggle('dark', (isWorks && mode === 'list') || route === 'about');
   window.scrollTo(0, 0);
 }
 
+function showMode(mode) {
+  localStorage.setItem('mode', mode);
+  route = 'works';
+  render();
+}
+
 mods.forEach((m) => {
-  m.querySelector('button').addEventListener('click', () => {
-    showMode(m.dataset.mode);
+  m.querySelector('button').addEventListener('click', () => showMode(m.dataset.mode));
+});
+
+const menuBar = document.getElementById('menubar');
+const menuBackdrop = document.getElementById('menubackdrop');
+const menuOpen = document.getElementById('menuopen');
+
+function setMenu(open) {
+  menuBar.classList.toggle('is-open', open);
+  menuBackdrop.classList.toggle('is-open', open);
+  menuOpen.setAttribute('aria-expanded', String(open));
+  if (window.playSound) window.playSound(open ? 'longclick' : 'close');
+}
+
+menuOpen.addEventListener('click', () => setMenu(true));
+document.getElementById('menuclose').addEventListener('click', () => setMenu(false));
+menuBackdrop.addEventListener('click', () => setMenu(false));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false);
+});
+
+document.querySelectorAll('.menulink').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    route = link.dataset.route;
+    render();
+    setMenu(false);
   });
 });
 
-showMode(localStorage.getItem('mode') || 'spiral');
+render();
 
 const PROJECTS = [
   { name: 'Notifio', image: './assets/projects/notifio-hero.png', url: 'https://github.com/he3vn/Notifio' },
