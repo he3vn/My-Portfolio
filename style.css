@@ -11,6 +11,7 @@ html, body {
   background-color: #f3f2ed;
   color: #141414;
   font-family: 'Jakarta', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .loadertext1 {
@@ -136,56 +137,7 @@ html, body {
 .loader.is-done {
   display: none;
 }
-/* IMA DISABLE THE LOADER ITS SO STUPID WHEN IM WORKING ON VSCODE */
-.loader { display: none; }
 
-.mod {
-    min-width: 56px;
-    display: flex;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    opacity: 0.42;
-    transition: opacity 0.3s ease;
-}
-.mod:first-child {
-  justify-content: flex-end;
-}
-.mod.on {
-  opacity: 1;
-}
-.mod button {
-  position: relative;
-  overflow: hidden;
-  display: block;
-  line-height: 1.15;
-  font: inherit;
-  color: #141414;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.mod button span {
-  display: block;
-  transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.25s ease;
-}
-.mod button span:nth-child(2) {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transform: translateY(-100%);
-}
-.mod:is(.on, :hover) button span:first-child {
-  opacity: 0;
-  transform: translateY(100%);
-}
-.mod:is(.on, :hover) button span:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-}
 .topbar {
   position: fixed;
   top: 0;
@@ -206,9 +158,270 @@ html, body {
   pointer-events: auto;
 }
 
+.mod {
+  min-width: 56px;
+  display: flex;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  opacity: 0.42;
+  transition: opacity 0.3s ease;
+}
+
+.mod:first-child {
+  justify-content: flex-end;
+}
+
+.mod.on,
+.mod:hover {
+  opacity: 1;
+}
+
+.mod button {
+  font: inherit;
+  color: #141414;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
 .moddot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #141414;
+}
+
+.list-stack {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.list-item {
+  padding: 8px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.listbutton {
+  font-family: 'Jakarta', sans-serif;
+  font-weight: 500;
+  font-size: clamp(30px, 4.2vw, 60px);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #fafafa;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .list-stack:has(.list-item:hover) .list-item:not(:hover) .listbutton {
+    opacity: 0.4;
+  }
+}
+
+#site .worklistview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(20vh - 40px) 30px 18vh;
+}
+
+.cursorwrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 330px;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.cursorwrap.hidden-cursor {
+  opacity: 0;
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cursorimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: fadeScale 0.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.hoverpill-wrap {
+  position: fixed;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.hoverpill-wrap.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hoverpill {
+  background: #fafafa;
+  color: #0a0a0a;
+  border-radius: 14px;
+  padding: 6px 18px 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hoverpill img {
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.hoverpill strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body.dark,
+html:has(body.dark) {
+  background-color: #0a0a0a;
+  color: #fafafa;
+}
+
+body.dark .mod button {
+  color: #fafafa;
+}
+
+body.dark .moddot {
+  background: #fafafa;
+}
+
+body.dark .gridbg {
+  background-image:
+    linear-gradient(to right, rgba(250, 250, 250, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.032) 1px, transparent 1px);
+}
+
+@media (max-width: 640px) {
+  .cursorwrap {
+    display: none;
+  }
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.loader { display: none; }
+
+.menu {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  width: 90px;
+  height: 48px;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: auto;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1);
+  transition: width 0.85s cubic-bezier(0.22, 1.25, 0.36, 1), height 0.9s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.7s ease;
+}
+
+.menu.is-open {
+   width: min(460px, calc(100vw - 60px));
+   height: calc(100dvh - 60px);
+   border-radius: 16px;
+}
+.menupanel {
+  position: absolute;
+  inset: 0;
+  background: #fafafa;
+  z-index: 1;
+}
+.menuclicked {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+.menu.is-open .menuclicked {
+  opacity: 0;
+  pointer-events: none;
+}
+.menudrawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(460px, calc(100vw - 60px));
+  height: calc(100dvh - 60px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 24px 24px 44px;
+  box-sizing: border-box;
+  color: #141414;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.menu.is-open .menudrawer {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.25s;
+}
+
+.menu .menuclose  {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.closecircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;``
+  transition: transform:  0.25s ease;
 }

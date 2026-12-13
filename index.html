@@ -14,32 +14,74 @@
 </head>
 <body>
   <div class="gridbg"></div>
+
   <header class="topbar">
-  <div class="mods" id="viewdif">
-    <div class="mod on" data-mode="spiral">
-      <button type="button">
-        <span>spiral</span>
-        <span>spiral</span>
-      </button>
+    <div class="mods" id="viewdif">
+      <div class="mod on" data-mode="spiral">
+        <button type="button">spiral</button>
+      </div>
+      <span class="moddot"></span>
+      <div class="mod" data-mode="list">
+        <button type="button">list</button>
+      </div>
     </div>
-    <span class="moddot"></span>
-    <div class="mod" data-mode="list">
-      <button type="button">
-        <span>list</span>
-        <span>list</span>
-      </button>
+
+    <div class="menu" id="menubar">
+      <div class="menupanel"></div>
+
+      <div class="menuclicked">
+        <button type="button" id="menuopen" aria-expanded="false">menu</button>
+        <span class="menudot"></span>
+      </div>
+
+      <div class="menudrawer">
+        <button type="button" class="menuclose" id="menuclose">
+          <span>close</span>
+          <span class="closecircle">×</span>
+        </button>
+
+        <div class="menulinks">
+          <a href="#works" class="menulink" data-route="works">works</a>
+          <a href="#about" class="menulink" data-route="about">about</a>
+          <a href="#contact" class="menulink" data-route="contact">contact</a>
+        </div>
+
+        <div class="menufooter">
+          <a href="https://bastiien.pages.dev" target="_blank" rel="noopener noreferrer" class="menuemail">bastiien.pages.dev</a>
+          <div class="menusocials">
+            <a href="https://github.com/he3vn" target="_blank" rel="noopener noreferrer">github</a>
+            <a href="https://x.com/bastiiion" target="_blank" rel="noopener noreferrer">x</a>
+            <a href="https://discord.com/users/1214534326071463977" target="_blank" rel="noopener noreferrer">discord</a>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</header>
+
+    <div class="menubackdrop" id="menubackdrop"></div>
+  </header>
 
   <main id="site">
     <section id="workspiral" class="workspiralview">
-       
-        
+
     </section>
 
     <section id="worklist" class="worklistview">
+      <div class="list-stack">
+        <div class="list-item"><button type="button" class="listbutton">Notifio</button></div>
+        <div class="list-item"><button type="button" class="listbutton">Aroe</button></div>
+        <div class="list-item"><button type="button" class="listbutton">Re-Beats</button></div>
+        <div class="list-item"><button type="button" class="listbutton">ReBook</button></div>
+        <div class="list-item"><button type="button" class="listbutton">MyPortfolio</button></div>
+        <div class="list-item"><button type="button" class="listbutton">HackClubbieHakari</button></div>
+      </div>
 
+      <div class="cursorwrap hidden-cursor" id="cursorwrap"></div>
+      <div class="hoverpill-wrap" id="hoverpillwrap">
+        <div class="hoverpill">
+          <img src="" alt="">
+          <strong></strong>
+        </div>
+      </div>
     </section>
 
     <section id="about" class="aboutview">
