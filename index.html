@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bastien Massol - Freelancer & Developer</title>
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/spiral.css">
   <script src="./gsap.min.js" defer></script>
@@ -22,117 +19,233 @@
   <meta property="og:url" content="https://bastiien.pages.dev/">
   <meta property="og:type" content="website">
 </head>
-<body>
-  
-  <div class="gridbg"></div>
+<body class="is-intro-active is-projects-surface">
+  <div class="grid-bg" ></div>
+  <canvas id="scene" ></canvas>
+
+  <section id="intro" class="loader">
+    <div class="loader-center">
+      <div class="lottie-stage" >
+        <div class="lottie-frame" id="p-frame-1">
+          <div class="blue-orb"></div>
+        </div>
+        <div class="lottie-frame" id="p-frame-2">
+          <div class="geo-card">
+            <div class="geo-left">
+              <span></span>
+            </div>
+            <div class="geo-right">
+              <span class="mint"></span>
+              <span class="coral"></span>
+            </div>
+          </div>
+        </div>
+        <div class="lottie-frame" id="p-frame-3">
+          <svg class="sphere-lg" viewBox="0 0 84 84" fill="none">
+            <defs>
+              <radialGradient id="introSphere" cx="46%" cy="22%" r="76%">
+                <stop offset="0%" stop-color="#b8ff2e"></stop>
+                <stop offset="34%" stop-color="#19ffb8"></stop>
+                <stop offset="58%" stop-color="#c4d6d0"></stop>
+                <stop offset="80%" stop-color="#0b1612"></stop>
+                <stop offset="100%" stop-color="#030404"></stop>
+              </radialGradient>
+              <radialGradient id="introSpec" cx="22%" cy="54%" r="48%">
+                <stop offset="0%" stop-color="#fff" stop-opacity=".94"></stop>
+                <stop offset="55%" stop-color="#fff" stop-opacity=".16"></stop>
+                <stop offset="100%" stop-color="#fff" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <circle cx="42" cy="42" r="40" fill="url(#introSphere)"></circle>
+            <circle cx="42" cy="42" r="40" fill="url(#introSpec)"></circle>
+            <circle cx="38.5" cy="27.5" r="5.2" fill="#071510" stroke="#7bffdc" stroke-width="1.4"></circle>
+            <circle cx="52.5" cy="25" r="5.2" fill="#071510" stroke="#7bffdc" stroke-width="1.4"></circle>
+            <path d="M23 36C31 48 53 47 64 33" stroke="#b9ffed" stroke-opacity=".95" stroke-width="7.2" stroke-linecap="round"></path>
+            <path d="M23 36C31 48 53 47 64 33" stroke="#06120d" stroke-width="3.1" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+      <p class="loader-text" id="loader-text">hi, I'm Bastien!</p>
+      <button type="button" class="enter-btn" id="enter-sound">
+        <span>enter with sound</span>
+        <span class="enter-dot" ="true"></span>
+      </button>
+    </div>
+    <button type="button" class="no-sound-btn" id="enter-nosound">enter without sound</button>
+  </section>
 
   <header class="topbar">
-    <div class="mods" id="viewdif">
-      <div class="mod on" data-mode="spiral">
-        <button type="button">spiral</button>
+    <a href="#works" class="logo-wrap" id="logo-home-btn">
+      <div class="logo-sphere">
+        <svg viewBox="0 0 64 64" fill="none" ="true">
+          <defs>
+            <radialGradient id="sphereGrad" cx="46%" cy="22%" r="76%">
+              <stop offset="0%" stop-color="#b8ff2e"></stop>
+              <stop offset="34%" stop-color="#19ffb8"></stop>
+              <stop offset="58%" stop-color="#c4d6d0"></stop>
+              <stop offset="80%" stop-color="#0b1612"></stop>
+              <stop offset="100%" stop-color="#030404"></stop>
+            </radialGradient>
+            <radialGradient id="sphereSpec" cx="22%" cy="54%" r="48%">
+              <stop offset="0%" stop-color="#fff" stop-opacity=".92"></stop>
+              <stop offset="55%" stop-color="#fff" stop-opacity=".16"></stop>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#sphereGrad)"></circle>
+          <circle cx="32" cy="32" r="30" fill="url(#sphereSpec)"></circle>
+          <circle cx="29" cy="21" r="3.9" fill="#071510" stroke="#7bffdc" stroke-width="1.2"></circle>
+          <circle cx="39.5" cy="19.5" r="3.9" fill="#071510" stroke="#7bffdc" stroke-width="1.2"></circle>
+          <path d="M18 28C24 37 40 36 49 25" stroke="#b9ffed" stroke-opacity=".95" stroke-width="5.6" stroke-linecap="round"></path>
+          <path d="M18 28C24 37 40 36 49 25" stroke="#06120d" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
       </div>
-      <span class="moddot"></span>
-      <div class="mod" data-mode="list">
-        <button type="button">list</button>
+      <div class="logo-tag">
+        <span class="tag-pill">bastien!</span>
+        <svg class="tag-star" viewBox="0 0 32 32" fill="none">
+          <path d="M16 1L19.8 12.2L31 16L19.8 19.8L16 31L12.2 19.8L1 16L12.2 12.2L16 1Z" fill="#21ffc0"></path>
+        </svg>
+      </div>
+    </a>
+
+    <div class="mode-switch" id="view-switch">
+      <div class="switch-btn active" data-mode="spiral">
+        <button type="button">
+          <span>spiral</span>
+          <span>spiral</span>
+        </button>
+      </div>
+      <span class="switch-dot"></span>
+      <div class="switch-btn" data-mode="list">
+        <button type="button">
+          <span>list</span>
+          <span>list</span>
+        </button>
       </div>
     </div>
 
-    <div class="menu" id="menubar">
-      <div class="menupanel"></div>
-
-      <div class="menuclicked">
-        <button type="button" id="menuopen" aria-expanded="false">menu</button>
-        <span class="menudot"></span>
+    <nav class="site-nav" id="site-nav">
+      <div class="menu-subwrapper"></div>
+      <div class="menu-controls">
+        <button type="button" class="menu-pill-btn" id="menu-open-btn">
+          <span>menu</span>
+          <span class="menu-pill-dot"></span>
+        </button>
+        <button type="button" class="menu-close-btn" id="menu-close-btn">
+          <span class="close-label">close</span>
+          <span class="close-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </span>
+        </button>
       </div>
 
-      <div class="menudrawer">
-        <button type="button" class="menuclose" id="menuclose">
-          <span>close</span>
-          <span class="closecircle">×</span>
-        </button>
+      <div class="menu-drawer" id="menu-drawer">
+        <div class="menu-drawer-inner">
+          <div class="menu-links" id="menu-links">
+            <div class="menu-link-item">
+              <a href="#works" data-route="works" class="is-current"><span>works</span></a>
+            </div>
+            <div class="menu-link-item">
+              <a href="#about" data-route="about"><span>about</span></a>
+            </div>
+            <div class="menu-link-item">
+              <a href="#contact" data-route="contact"><span>contact</span></a>
+            </div>
+          </div>
+          <div class="menu-footer">
+            <a href="https://bastiien.pages.dev" target="_blank" rel="noopener noreferrer" class="menu-email">bastiien.pages.dev</a>
+            <div class="menu-social-links">
+              <a href="https://github.com/he3vn" target="_blank" rel="noopener noreferrer" class="social-link" ="GitHub">
+                <span class="social-link-inner">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                  </svg>
+                </span>
 
-        <div class="menulinks">
-          <a href="#works" class="menulink" data-route="works">works</a>
-          <a href="#about" class="menulink" data-route="about">about</a>
-          <a href="#contact" class="menulink" data-route="contact">contact</a>
-        </div>
+                <span class="social-label">github</span>
+              </a>
+              <a href="https://x.com/bastiiion" target="_blank" rel="noopener noreferrer" class="social-link" ="X">
+                <span class="social-link-inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                  </svg>
+                </span>
 
-        <div class="menufooter">
-          <a href="https://bastiien.pages.dev" target="_blank" rel="noopener noreferrer" class="menuemail">bastiien.pages.dev</a>
-          <div class="menusocials">
-            <a href="https://github.com/he3vn" target="_blank" rel="noopener noreferrer">github</a>
-            <a href="https://x.com/bastiiion" target="_blank" rel="noopener noreferrer">x</a>
-            <a href="https://discord.com/users/1214534326071463977" target="_blank" rel="noopener noreferrer">discord</a>
+                <span class="social-label">X</span>
+              </a>
+              <a href="https://discord.com/users/1214534326071463977" target="_blank" rel="noopener noreferrer" class="social-link" ="Discord">
+                <span class="social-link-inner">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"></path>
+                  </svg>
+                </span>
+
+                <span class="social-label">discord</span>
+              </a>
+              <a href="https://bastiien.pages.dev" target="_blank" rel="noopener noreferrer" class="social-link" ="Portfolio">
+                <span class="social-link-inner">
+                  <span style="font-size:12px;font-weight:700;">he3</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="menubackdrop" id="menubackdrop"></div>
+    </nav>
+    <div class="menu-backdrop" id="menu-backdrop"></div>
   </header>
+
   <!-- LES GETT WORKING THOSE SPIRALS ARENT GOING TO MAKE THEMSELEVES LOCK IN -->
-  <main id="site">
-    <section id="workspiral" class="workspiralview">
-
-    </section>
-
-    <section id="worklist" class="worklistview">
-      <div class="list-stack">
-        <div class="list-item"><button type="button" class="listbutton">Notifio</button></div>
-        <div class="list-item"><button type="button" class="listbutton">Aroe</button></div>
-        <div class="list-item"><button type="button" class="listbutton">Re-Beats</button></div>
-        <div class="list-item"><button type="button" class="listbutton">ReBook</button></div>
-        <div class="list-item"><button type="button" class="listbutton">MyPortfolio</button></div>
-        <div class="list-item"><button type="button" class="listbutton">HackClubbieHakari</button></div>
+  <main>
+    <section id="works-spiral-view" class="works-spiral-view">
+      <nav class="filters">
+        <ul id="filters"></ul>
+      </nav>
+      <div class="spiral-footer">
+        <p class="spiral-scroll-hint">Scroll to za bottom</p>
       </div>
-
-      <div class="cursorwrap hidden-cursor" id="cursorwrap"></div>
-      <div class="hoverpill-wrap" id="hoverpillwrap">
-        <div class="hoverpill">
-          <img src="" alt="">
-          <strong></strong>
-        </div>
-      </div>
+      <button class="gravity" id="gravity" type="button" role="switch"">
+        <span>Zero gravity</span>
+        <span class="gravity-track"><i></i></span>
+      </button>
     </section>
 
-    <section id="about" class="aboutview">
-
-    </section>
-    <div class="aboutscroll">
-      <div class="aboutinner">
-        <p class="aboutmanifesto">
-          I am Bastien,
-          <img class="aboutbadge" src="assets/icons/circle.png">
-          a freelancer and developper based in Brussels.
-          <img class="aboutbadge" src="assets/icons/timethingy.png">
-          I design and ship websites that attract customers
-          <img class="aboutbadge" src="assets/icons/basesymb.png">
-          and help you sell your products.
-          <img class="aboutbadge" src="assets/icons/zastar.png">
-          I started coding when I was around 13 building roblox hacks.
-          <img class="aboutbadge" src="assets/icons/play.png">
-          What started as a hobby and fun place grew into my career.
-          <img class="aboutbadge" src="assets/icons/career.png">
-          Today,I work with top brands across the world
-          <img class="aboutbadge" src="assets/icons/brand.png">
-          tailored for any aspects.
-        </p>
-        <span class="scrollhint" id="scrollhint">scroll ↓</span>
-      </div>
-    </div>
-
-    <section id="contact" class="contactview">
-
-    </section>
+    <section id="works-list-view" class="works-list-view is-hidden"></section>
+    <section id="about-view" class="about-view is-hidden"></section>
+    <section id="contact-view" class="contact-view is-hidden"></section>
   </main>
 
-  <section id="intro" class="loader">
-    <div class="loadertext1">hi, I'm Bastien!</div>
-    <div class="loadertext2">Freelancer and developer<br> based in Belgium</div>
-    <button type="button" class="withsound" id="sound">enter with sound</button>
-    <button type="button" class="nosound" id="enternosound">enter without sound</button>
-  </section>
+  <div class="lightbox" id="lightbox" role="dialog">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lightbox-close" type="button">
+        <svg viewBox="0 0 14 14" width="14" height="14>
+          <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+      </button>
 
-  <script src="js/main.js"></script>
+      <div class="lightbox-side">
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-text"></p>
+        <div class="lightbox-link-wrap" id="lightbox-link-wrap"></div>
+        <dl id="lightbox-meta"></dl>
+      </div>
+
+      <div class="lightbox-reel" id="lightbox-reel"></div>
+
+      <button class="lightbox-step previous" id="lightbox-previous" type="button" ="Previous project">
+        <svg viewBox="0 0 14 14" width="14" height="14">
+          <path d="M9 2 3 7l6 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+      </button>
+
+      <button class="lightbox-step next" id="lightbox-next" type="button" ="Next project">
+        <svg viewBox="0 0 14 14" width="14" height="14>
+          <path d="M5 2l6 5-6 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
 </body>
 </html>

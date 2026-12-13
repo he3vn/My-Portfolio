@@ -1,6 +1,7 @@
+/* Za css is here jakarta is goated font btw */
 @font-face {
   font-family: 'Jakarta';
-  src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+  src: url('../assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -146,7 +147,7 @@ html, body {
   z-index: 400;
   pointer-events: none;
 }
-
+/* mods is a little confusing but it means modes like the spiral/list */
 .mods {
   position: fixed;
   top: 14px;
@@ -340,7 +341,7 @@ body.dark .gridbg {
 }
 
 .loader { display: none; }
-
+/* This is the cool menu its very unique I mean i didnt design it but i can code ofc so yh */
 .menu {
   position: fixed;
   top: 30px;
@@ -574,3 +575,748 @@ body.dark .gridbg {
 .menu .menuclose {
   font-size: 16px;
 }
+/* I want something a little more special for the spiral part of the site so les use eurostile/root */
+@font-face {
+  font-family: "Eurostile";
+  src: url("../fonts/eurostile-bold.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* I dont like using root a ton but i need to be a little quicker and since its liek fucntions */
+:root {
+  --black: #0a0a0a;
+  --dark: #0a0a0a;
+  --grey-dark: #171717;
+  --white: #fafafa;
+  --grey: #e6e6e6;
+  --green: #21ffc0;
+  --paper: #f3f2ed;
+  --ink: #141414;
+  --muted: #6c6b66;
+  --font: "Jakarta", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --euro: "Eurostile", "Arial Narrow", sans-serif;
+  --margin: 30px;
+  --pad: 24px;
+  --spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --glass: rgba(226, 226, 226, 0.62);
+  --glass-blur: blur(14px) saturate(1.4);
+  --u: min(100vw / 1770, 100vh / 954);
+  --type-label: 8px;
+  --type-small: 10px;
+  --type-big: clamp(22px, 2.93vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--dark);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.25;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  user-select: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+body.is-intro-active,
+body.is-modal-open,
+body.is-spiral-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+body.is-projects-surface {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html.is-dark body.is-projects-surface {
+  background: #000000;
+  color: var(--white);
+}
+
+body.is-projects-surface .mode-switch .switch-btn {
+  color: var(--ink);
+}
+
+body.is-projects-surface .mode-switch .switch-dot {
+  background: var(--ink);
+}
+
+html.is-dark body.is-projects-surface .mode-switch .switch-btn {
+  color: var(--white);
+}
+
+html.is-dark body.is-projects-surface .mode-switch .switch-dot {
+  background: var(--white);
+}
+
+body.is-projects-surface .menu-subwrapper {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+body.is-projects-surface .logo-sphere {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-image:
+    radial-gradient(circle at center, rgba(10, 10, 10, 0.05) 20%, rgba(10, 10, 10, 0.65) 100%),
+    linear-gradient(to right, rgba(250, 250, 250, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.032) 1px, transparent 1px);
+}
+
+body.is-projects-surface .grid-bg {
+  background-image:
+    radial-gradient(circle at center, rgba(243, 242, 237, 0.05) 20%, rgba(243, 242, 237, 0.65) 100%),
+    linear-gradient(to right, rgba(20, 20, 20, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.042) 1px, transparent 1px);
+}
+
+html.is-dark body.is-projects-surface .grid-bg {
+  background-image:
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.05) 20%, rgba(0, 0, 0, 0.65) 100%),
+    linear-gradient(to right, rgba(127, 234, 208, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 234, 208, 0.03) 1px, transparent 1px);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  background: var(--dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.55s ease, opacity 0.45s ease;
+}
+
+.loader.is-leaving {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader.is-done {
+  display: none;
+}
+
+.loader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -28px;
+}
+/* These are the animations ima change most of them before shipping dw */
+.lottie-stage {
+  position: relative;
+  width: 180px;
+  height: 92px;
+  margin-bottom: 22px;
+}
+
+.lottie-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blue-orb {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #0d1eff;
+}
+
+.geo-card {
+  width: 168px;
+  height: 82px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.geo-left {
+  position: relative;
+  background: #7c62ff;
+  overflow: hidden;
+}
+
+.geo-left span {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #060a38;
+  top: -38px;
+  left: -26px;
+}
+
+.geo-right {
+  position: relative;
+  background: #001eff;
+  overflow: hidden;
+}
+
+.geo-right .mint {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #17ffb3;
+  top: -22px;
+  left: 10px;
+}
+
+.geo-right .coral {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  background: #ff5937;
+  transform: rotate(45deg);
+  bottom: -44px;
+  right: -18px;
+}
+
+.sphere-lg {
+  width: 82px;
+  height: 82px;
+}
+
+.loader-text {
+  margin: 0 0 30px;
+  max-width: 340px;
+  min-height: 54px;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-text.is-tracked {
+  letter-spacing: 0.14em;
+  font-size: 23px;
+}
+/* More loader screen enter button etc to be fancy and stuff */
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  color: var(--dark);
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.45s var(--spring);
+}
+
+.enter-btn.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.enter-btn:hover {
+  transform: scale(0.97);
+}
+
+.enter-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.no-sound-btn {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s;
+}
+
+.no-sound-btn.is-shown {
+  opacity: 0.72;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.no-sound-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.logo-wrap {
+  position: fixed;
+  top: var(--margin);
+  left: var(--margin);
+  width: 60px;
+  height: 60px;
+  z-index: 420;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+/* Will prob have to remove the sphere and find some better mascot so dont deflate pls */
+.logo-sphere {
+  width: 60px;
+  height: 60px;
+  transition: transform 0.3s var(--spring);
+}
+
+.logo-wrap:hover .logo-sphere {
+  transform: scale(1.06) rotate(-6deg);
+}
+
+.logo-tag {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.55) translateX(-10px);
+  transform-origin: left center;
+  transition: opacity 0.25s ease, transform 0.5s var(--spring);
+  pointer-events: none;
+}
+
+.logo-wrap:hover .logo-tag {
+  opacity: 1;
+  transform: scale(1) rotate(-5deg);
+}
+
+.tag-pill {
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag-star {
+  width: 24px;
+  height: 24px;
+  margin: -16px 0 0 -8px;
+}
+
+.mode-switch {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 420;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+.mode-switch .switch-btn {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  opacity: 0.42;
+  transition: opacity 0.3s ease;
+  min-width: 56px;
+  display: flex;
+}
+
+.mode-switch .switch-btn:first-child {
+  justify-content: flex-end;
+}
+
+.mode-switch .switch-btn.active {
+  opacity: 1;
+}
+
+.mode-switch .switch-btn button {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  line-height: 1.15;
+}
+
+.mode-switch .switch-btn button span {
+  display: block;
+  transition: transform 0.35s var(--spring), opacity 0.25s ease;
+}
+
+.mode-switch .switch-btn button span:nth-child(2) {
+  position: absolute;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.mode-switch .switch-btn:is(.active, :hover) button span:first-child {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.mode-switch .switch-btn:is(.active, :hover) button span:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mode-switch .switch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.site-nav {
+  position: fixed;
+  top: var(--margin);
+  right: var(--margin);
+  z-index: 430;
+  pointer-events: none;
+}
+/* Ima finish the menu :sob */
+.menu-controls {
+  position: relative;
+  z-index: 440;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menu-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.25s var(--spring);
+}
+
+.menu-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dark);
+}
+
+.site-nav.is-open .menu-pill-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(8px);
+}
+
+.menu-close-btn {
+  position: fixed;
+  top: calc(var(--margin) + 20px);
+  right: calc(var(--margin) + 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 450;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-origin: top right;
+  transition: opacity 0.25s ease, transform 0.6s var(--spring);
+}
+
+.site-nav.is-open .menu-close-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.close-label {
+  color: var(--dark);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.close-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.menu-close-btn:hover .close-circle {
+  transform: rotate(90deg) scale(0.94);
+}
+
+.menu-subwrapper {
+  position: fixed;
+  top: var(--margin);
+  right: var(--margin);
+  width: 90px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--white);
+  z-index: 410;
+  pointer-events: auto;
+  transition: width 0.85s var(--spring), height 0.9s var(--spring), border-radius 0.7s ease;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+.site-nav.is-open .menu-subwrapper {
+  width: min(460px, calc(100vw - var(--margin) * 2));
+  height: calc(100dvh - var(--margin) * 2);
+  border-radius: 16px;
+}
+
+.menu-drawer {
+  position: fixed;
+  top: var(--margin);
+  right: var(--margin);
+  width: min(460px, calc(100vw - var(--margin) * 2));
+  height: calc(100dvh - var(--margin) * 2);
+  z-index: 425;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.site-nav.is-open .menu-drawer {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.menu-drawer-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 24px 24px 44px;
+  color: var(--dark);
+  position: relative;
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-link-item {
+  position: relative;
+  width: fit-content;
+  font-size: clamp(46px, 5.4vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  transition: padding-left 0.45s var(--spring), opacity 0.35s ease, transform 0.55s var(--spring);
+  opacity: 0;
+  transform: translate(18px, -14px);
+}
+
+.site-nav.is-open .menu-link-item {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.site-nav.is-open .menu-link-item:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.site-nav.is-open .menu-link-item:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+.menu-link-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--dark);
+  transform: translateY(-50%) scale(0);
+  opacity: 0;
+  transition: transform 0.45s var(--spring), opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .menu-link-item:hover {
+    padding-left: 38px;
+  }
+
+  .menu-link-item:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.menu-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 44px;
+  right: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.menu-email {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.menu-email:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu-social-links {
+  display: flex;
+  gap: 8px;
+}
+
+.social-link-inner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.menu-social-links:has(.social-link:hover) .social-link:not(:hover) .social-link-inner {
+  background: var(--grey);
+  color: var(--black);
+  transform: scale(0.9);
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 405;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.menu-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+
+.social-link { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.social-label { color: var(--dark); font-size: 10px; }
