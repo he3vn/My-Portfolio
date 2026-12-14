@@ -26,7 +26,7 @@ My portfolio is built with html ts and css. The hardest thing was really the des
 ---
 
 ## How to run it
-Its mostly static so you can js open index.html or a web server locally but its better index.html download the repo and then use it or try it here: https://bastiien.pages.dev/
+Its mostly static so you can js open index.html or a web server locally but its better index.html download the repo and then use it or try it here: https://basttien.pages.dev/
 
 ## What I built
 
