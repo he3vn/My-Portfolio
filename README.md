@@ -1,7 +1,7 @@
 
 <div align="center">
 
-![Portfolio Banner](imgs/ss4.png)
+![Portfolio Banner](img/SCR-20261214-bbfp.png)
 
 #  My Portfolio
 
