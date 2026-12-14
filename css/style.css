@@ -1,4 +1,3 @@
-/* Za css is here jakarta is goated font btw */
 @font-face {
   font-family: 'Jakarta';
   src: url('../assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
@@ -147,7 +146,7 @@ html, body {
   z-index: 400;
   pointer-events: none;
 }
-/* mods is a little confusing but it means modes like the spiral/list */
+
 .mods {
   position: fixed;
   top: 14px;
@@ -341,7 +340,7 @@ body.dark .gridbg {
 }
 
 .loader { display: none; }
-/* This is the cool menu its very unique I mean i didnt design it but i can code ofc so yh */
+
 .menu {
   position: fixed;
   top: 30px;
@@ -575,7 +574,7 @@ body.dark .gridbg {
 .menu .menuclose {
   font-size: 16px;
 }
-/* I want something a little more special for the spiral part of the site so les use eurostile/root */
+
 @font-face {
   font-family: "Eurostile";
   src: url("../fonts/eurostile-bold.woff2") format("woff2");
@@ -583,7 +582,6 @@ body.dark .gridbg {
   font-display: swap;
 }
 
-/* I dont like using root a ton but i need to be a little quicker and since its liek fucntions */
 :root {
   --black: #0a0a0a;
   --dark: #0a0a0a;
@@ -769,7 +767,7 @@ html.is-dark body.is-projects-surface .grid-bg {
   align-items: center;
   margin-top: -28px;
 }
-/* These are the animations ima change most of them before shipping dw */
+
 .lottie-stage {
   position: relative;
   width: 180px;
@@ -868,7 +866,7 @@ html.is-dark body.is-projects-surface .grid-bg {
   letter-spacing: 0.14em;
   font-size: 23px;
 }
-/* More loader screen enter button etc to be fancy and stuff */
+
 .enter-btn {
   display: inline-flex;
   align-items: center;
@@ -948,7 +946,7 @@ html.is-dark body.is-projects-surface .grid-bg {
   display: flex;
   align-items: center;
 }
-/* Will prob have to remove the sphere and find some better mascot so dont deflate pls */
+
 .logo-sphere {
   width: 60px;
   height: 60px;
@@ -1068,7 +1066,7 @@ html.is-dark body.is-projects-surface .grid-bg {
   z-index: 430;
   pointer-events: none;
 }
-/* Ima finish the menu :sob */
+
 .menu-controls {
   position: relative;
   z-index: 440;

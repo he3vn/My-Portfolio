@@ -150,7 +150,7 @@
     CATEGORIES,
     COMING_SOON,
     PROJECTS,
-    // I kept some  old code (cuz i was experimenting with some othher ppl projects) that still reads these doesn't crash
+    // I kept so any old code (cuz i was experimenting with some othher ppl projects) that still reads these doesn't crash
     BASTIEN_PROJECTS: PROJECTS,
     STUDIO_PROJECTS: [],
     LOGO_PROJECTS: [],
